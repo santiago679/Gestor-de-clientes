@@ -1,7 +1,8 @@
-﻿using System;
-using System.Windows.Forms;
-using MiProyecto.BLL;
+﻿using MiProyecto.BLL;
 using MiProyecto.ENTITIES; 
+using System;
+using System.Configuration;
+using System.Windows.Forms;
 
 namespace MiProyecto.UI
 {
@@ -13,10 +14,10 @@ namespace MiProyecto.UI
         {
             InitializeComponent();
 
-            /*
-               Cambiar ubicación de la cadena de conexión
-             */
-            string connectionString = @"Data Source=localhost\SQLEXPRESS;Initial Catalog=GestionClientes;Integrated Security=True;Encrypt=False";
+            // Leer la cadena de conexión desde App.config
+            string connectionString = ConfigurationManager
+                                        .ConnectionStrings["MiConexion"]
+                                        .ConnectionString;
 
             clienteBLL = new ClienteBLL(connectionString);
 
@@ -35,7 +36,7 @@ namespace MiProyecto.UI
 
         private void btnNuevoContacto_Click(object sender, EventArgs e)
         {
-            Agregar agregar = new Agregar(); 
+            Agregar agregar = new Agregar(clienteBLL); 
             agregar.ShowDialog();            
             CargarClientes();                 
         }
