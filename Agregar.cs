@@ -18,49 +18,49 @@ namespace MiProyecto.UI
     public partial class Agregar : Form
     {
         private ClienteBLL clienteBLL;
-
         public Agregar(ClienteBLL clienteBLL)
         {
             InitializeComponent();
             this.clienteBLL = clienteBLL;
         }
 
-
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             string nombre = txtNombre.Text;
             string email = txtEmail.Text;
             string telefono = txtTelefono.Text;
-            DateTime fechaCreacion = DateTime.Now;
 
-            bool vacío = clienteBLL.VerificarVacio(nombre, email, telefono);
-
-            if (vacío)
+            Cliente nuevoCliente = new Cliente
             {
-                MessageBox.Show("Todos los campos son requeridos","Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Nombre = nombre,
+                Email = email,
+                Telefono = telefono
+            };
+
+            int filas = clienteBLL.AgregarCliente(nuevoCliente);
+
+            if (filas == 0)
+            {
+                MessageBox.Show("Por favor complete todos los campos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else if (filas == 1)
+            {
+                MessageBox.Show("Se ha agregado el registro correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                Cliente nuevoCliente = new Cliente()
-                {
-                    Nombre = nombre,
-                    Email = email,
-                    Telefono = telefono,
-                    FechaRegistro = fechaCreacion
-                };
-
-                int filas = clienteBLL.AgregarCliente(nuevoCliente);
-
-                if(filas == 1)
-                {
-                MessageBox.Show("Cliente agregado con exito","Exito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show("Algo salió mal", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                }
+                MessageBox.Show("Ha ocurrido un error inesperado", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            Form1 form1 = new Form1();
+            form1.Show();
+            this.Hide();
+        }
+
+        private void btnAtras_Click(object sender, EventArgs e)
+        {
+            Form1 form1 = new Form1();
+            form1.Show();
+            this.Hide();
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using MiProyecto.BLL;
 using MiProyecto.ENTITIES; 
 using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Windows.Forms;
 
@@ -13,22 +14,15 @@ namespace MiProyecto.UI
         public Form1()
         {
             InitializeComponent();
-
-            // Leer la cadena de conexión desde App.config
-            string connectionString = ConfigurationManager
-                                        .ConnectionStrings["MiConexion"]
-                                        .ConnectionString;
-
-            clienteBLL = new ClienteBLL(connectionString);
-
+            clienteBLL = new ClienteBLL();
             CargarClientes();
         }
-
         private void CargarClientes()
         {
-            var clientes = clienteBLL.ObtenerClientes();
+            List<Cliente> clientes = clienteBLL.ObtenerClientes();
             dataGridView1.DataSource = clientes;
         }
+
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -36,10 +30,16 @@ namespace MiProyecto.UI
 
         private void btnNuevoContacto_Click(object sender, EventArgs e)
         {
-            Agregar agregar = new Agregar(clienteBLL); 
-            agregar.ShowDialog();            
-            CargarClientes();                 
+            Agregar agregar = new Agregar(clienteBLL);
+            agregar.Show();
+            this.Hide();
         }
 
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Editar editar = new Editar(clienteBLL);
+            editar.Show();
+            this.Hide();
+        }
     }
 }
